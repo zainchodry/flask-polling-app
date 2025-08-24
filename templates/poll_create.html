@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Create Poll{% endblock %}
+{% block content %}
+<style>
+    .create-poll-container {
+        max-width: 600px;
+        margin: 30px auto;
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: 0.3s ease;
+    }
+    .create-poll-container:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+    .create-poll-container h1 {
+        font-size: 1.8rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+        text-align: center;
+        color: #343a40;
+    }
+    .form-control {
+        border-radius: 8px;
+        padding: 12px;
+        font-size: 1rem;
+        border: 1px solid #ced4da;
+        transition: border-color 0.3s;
+    }
+    .form-control:focus {
+        border-color: #28a745;
+        box-shadow: 0 0 5px rgba(40, 167, 69, 0.3);
+    }
+    .text-muted {
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+    .btn-success {
+        width: 100%;
+        padding: 12px;
+        font-size: 1.1rem;
+        border-radius: 8px;
+        transition: background 0.3s ease;
+    }
+    .btn-success:hover {
+        background: #218838;
+    }
+</style>
+
+<div class="create-poll-container">
+    <h1>Create a New Poll</h1>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="mb-3">
+            {{ form.question.label(class="form-label fw-bold") }}
+            {{ form.question(class="form-control", placeholder="Enter your poll question") }}
+        </div>
+        <div class="mb-3">
+            {{ form.options.label(class="form-label fw-bold") }}
+            {{ form.options(class="form-control", rows="4", placeholder="Enter one option per line") }}
+            <small class="text-muted">Enter one option per line.</small>
+        </div>
+        <div class="mb-3">
+            {{ form.expires_at.label(class="form-label fw-bold") }}
+            {{ form.expires_at(class="form-control") }}
+        </div>
+        <button type="submit" class="btn btn-success">Create Poll</button>
+    </form>
+</div>
+{% endblock %}

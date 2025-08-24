@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}{{ poll.question }}{% endblock %}
+{% block content %}
+<style>
+    body {
+        background-color: #f8f9fa;
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+    h1 {
+        text-align: center;
+        color: #343a40;
+        margin-bottom: 20px;
+    }
+    .poll-container {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 25px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .form-check-label {
+        font-size: 18px;
+    }
+    .btn-primary {
+        width: 100%;
+        font-size: 18px;
+        padding: 10px;
+    }
+    .list-group-item {
+        font-size: 18px;
+        background-color: #fdfdfd;
+    }
+    .badge {
+        font-size: 16px;
+        background: #17a2b8;
+    }
+    .total-votes {
+        text-align: center;
+        font-weight: bold;
+        margin-top: 20px;
+    }
+</style>
+
+<div class="poll-container">
+    <h1>{{ poll.question }}</h1>
+
+    {% if not voted %}
+    <form method="POST" action="{{ url_for('polls.vote', poll_id=poll.id) }}">
+        {% for option in options %}
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="radio" name="option" id="option{{ option.id }}" value="{{ option.id }}">
+                <label class="form-check-label" for="option{{ option.id }}">{{ option.text }}</label>
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary mt-3">Vote</button>
+    </form>
+    {% else %}
+    <p>You have already voted. Here are the results:</p>
+    <ul class="list-group">
+        {% for option in options %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                {{ option.text }}
+                <span class="badge">{{ option.votes|length }} votes</span>
+            </li>
+        {% endfor %}
+    </ul>
+    <p class="total-votes">Total votes: {{ total_votes }}</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Home - Flask Polls{% endblock %}
+{% block content %}
+<style>
+    /* Your existing styles remain the same */
+    body {
+        background: #f8f9fa;
+    }
+    h1 {
+        color: #343a40;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .btn-primary {
+        display: block;
+        width: 200px;
+        margin: 0 auto 30px;
+        font-size: 18px;
+        font-weight: bold;
+        border-radius: 25px;
+        background: linear-gradient(90deg, #007bff, #6610f2);
+        transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+        background: linear-gradient(90deg, #6610f2, #007bff);
+        transform: scale(1.05);
+    }
+    .list-group {
+        max-width: 700px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 10px;
+        padding: 10px 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .list-group-item {
+        font-size: 18px;
+        font-weight: 500;
+        border: none;
+        border-bottom: 1px solid #dee2e6;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px;
+        transition: all 0.2s ease;
+    }
+    .list-group-item:hover {
+        background: #f1f3f5;
+        transform: translateX(5px);
+    }
+    .list-group-item a {
+        text-decoration: none;
+        color: #007bff;
+    }
+    .list-group-item a:hover {
+        text-decoration: underline;
+    }
+    .badge {
+        font-size: 14px;
+        background: #6c757d;
+    }
+    .no-polls {
+        text-align: center;
+        font-size: 18px;
+        color: #6c757d;
+        margin-top: 20px;
+    }
+</style>
+
+<h1>Available Polls</h1>
+<a href="{{ url_for('polls.create') }}" class="btn btn-primary">Create New Poll</a>
+
+{% if polls and polls|length > 0 %}
+<ul class="list-group">
+    {% for poll in polls %}
+        <li class="list-group-item">
+            <a href="{{ url_for('polls.detail', poll_id=poll.id) }}">{{ poll.question }}</a>
+            <span class="badge">{{ poll.options|length }} options</span>
+        </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="no-polls">No polls available.</p>
+{% endif %}
+{% endblock %}
